@@ -65,7 +65,7 @@
     },
     ".agents/skills/build-mcp-app/SKILL.md": {
       "name": "build-mcp-app",
-      "entrypointBytes": 3434,
+      "entrypointBytes": 3419,
       "descriptionBytes": 131
     },
     ".agents/skills/build-mcp-server/SKILL.md": {
@@ -87,6 +87,11 @@
       "name": "caveman-compress",
       "entrypointBytes": 3025,
       "descriptionBytes": 239
+    },
+    ".agents/skills/chrome-bridge/SKILL.md": {
+      "name": "chrome-bridge",
+      "entrypointBytes": 3774,
+      "descriptionBytes": 206
     },
     ".agents/skills/ci-gates/SKILL.md": {
       "name": "ci-gates",
@@ -130,7 +135,7 @@
     },
     ".agents/skills/commit-commands/SKILL.md": {
       "name": "commit-commands",
-      "entrypointBytes": 3358,
+      "entrypointBytes": 3343,
       "descriptionBytes": 176
     },
     ".agents/skills/contract-review/SKILL.md": {
@@ -155,7 +160,7 @@
     },
     ".agents/skills/design-taste-frontend/SKILL.md": {
       "name": "design-taste-frontend",
-      "entrypointBytes": 4197,
+      "entrypointBytes": 4182,
       "descriptionBytes": 178
     },
     ".agents/skills/doc-docx/SKILL.md": {
@@ -315,13 +320,13 @@
     },
     ".agents/skills/full-send/SKILL.md": {
       "name": "full-send",
-      "entrypointBytes": 4313,
-      "descriptionBytes": 198
+      "entrypointBytes": 4295,
+      "descriptionBytes": 180
     },
     ".agents/skills/full-stop/SKILL.md": {
       "name": "full-stop",
-      "entrypointBytes": 3791,
-      "descriptionBytes": 194
+      "entrypointBytes": 3773,
+      "descriptionBytes": 176
     },
     ".agents/skills/gdpr-dpa-art28/SKILL.md": {
       "name": "gdpr-dpa-art28",
@@ -330,7 +335,7 @@
     },
     ".agents/skills/goal-backward-verify/SKILL.md": {
       "name": "goal-backward-verify",
-      "entrypointBytes": 4147,
+      "entrypointBytes": 4074,
       "descriptionBytes": 127
     },
     ".agents/skills/grill-me/SKILL.md": {
@@ -635,7 +640,7 @@
     },
     ".agents/skills/playwright-cli/SKILL.md": {
       "name": "playwright-cli",
-      "entrypointBytes": 4177,
+      "entrypointBytes": 4168,
       "descriptionBytes": 77
     },
     ".agents/skills/ponytail/SKILL.md": {
@@ -675,7 +680,7 @@
     },
     ".agents/skills/pr-review-panel/SKILL.md": {
       "name": "pr-review-panel",
-      "entrypointBytes": 7866,
+      "entrypointBytes": 7839,
       "descriptionBytes": 155
     },
     ".agents/skills/privacy-page-generator/SKILL.md": {
@@ -725,7 +730,7 @@
     },
     ".agents/skills/review-loop/SKILL.md": {
       "name": "review-loop",
-      "entrypointBytes": 6479,
+      "entrypointBytes": 6449,
       "descriptionBytes": 206
     },
     ".agents/skills/rust-architecture-patterns/SKILL.md": {
@@ -820,7 +825,7 @@
     },
     ".agents/skills/scroll-world/SKILL.md": {
       "name": "scroll-world",
-      "entrypointBytes": 3895,
+      "entrypointBytes": 3880,
       "descriptionBytes": 145
     },
     ".agents/skills/security-best-practices/SKILL.md": {
@@ -830,7 +835,7 @@
     },
     ".agents/skills/security-review/SKILL.md": {
       "name": "security-review",
-      "entrypointBytes": 15241,
+      "entrypointBytes": 14066,
       "descriptionBytes": 297
     },
     ".agents/skills/seo/SKILL.md": {
@@ -875,7 +880,7 @@
     },
     ".agents/skills/squirrelscan/SKILL.md": {
       "name": "squirrelscan",
-      "entrypointBytes": 4444,
+      "entrypointBytes": 4439,
       "descriptionBytes": 183
     },
     ".agents/skills/step-functions-best-practices/SKILL.md": {
@@ -920,8 +925,8 @@
     },
     ".agents/skills/subagent-protocol/SKILL.md": {
       "name": "subagent-protocol",
-      "entrypointBytes": 6525,
-      "descriptionBytes": 159
+      "entrypointBytes": 6495,
+      "descriptionBytes": 144
     },
     ".agents/skills/systematic-debugging/SKILL.md": {
       "name": "systematic-debugging",
@@ -930,7 +935,7 @@
     },
     ".agents/skills/task-manager/SKILL.md": {
       "name": "task-manager",
-      "entrypointBytes": 5922,
+      "entrypointBytes": 5915,
       "descriptionBytes": 113
     },
     ".agents/skills/tauri-architecture/SKILL.md": {
@@ -1005,7 +1010,7 @@
     },
     ".agents/skills/team-audit/SKILL.md": {
       "name": "team-audit",
-      "entrypointBytes": 2233,
+      "entrypointBytes": 2196,
       "descriptionBytes": 167
     },
     ".agents/skills/team-blueprint/SKILL.md": {
@@ -1030,7 +1035,7 @@
     },
     ".agents/skills/team-hotfix/SKILL.md": {
       "name": "team-hotfix",
-      "entrypointBytes": 2667,
+      "entrypointBytes": 2630,
       "descriptionBytes": 191
     },
     ".agents/skills/team-research/SKILL.md": {
@@ -1045,7 +1050,7 @@
     },
     ".agents/skills/team-sec-qa/SKILL.md": {
       "name": "team-sec-qa",
-      "entrypointBytes": 2250,
+      "entrypointBytes": 2213,
       "descriptionBytes": 145
     },
     ".agents/skills/team-solo-arch/SKILL.md": {
@@ -1090,7 +1095,7 @@
     },
     ".agents/skills/triage/SKILL.md": {
       "name": "triage",
-      "entrypointBytes": 4011,
+      "entrypointBytes": 4001,
       "descriptionBytes": 168
     },
     ".agents/skills/typescript-best-practices/SKILL.md": {
@@ -1420,7 +1425,7 @@
     },
     ".agents/skills/writing-skills/SKILL.md": {
       "name": "writing-skills",
-      "entrypointBytes": 10133,
+      "entrypointBytes": 10123,
       "descriptionBytes": 125
     }
   }
