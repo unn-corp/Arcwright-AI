@@ -25,6 +25,7 @@ The retired npm organization is `@arcwright-ai`; the repository is
 | `packages/agent-orchestration/lib/`, `bin/` | Permanent installer and CLI source |
 | `packages/agent-orchestration/lib/templates/herdr/` | Shipped Herdr runtime assets; `herdrSetup.js` and `herdrAssets.js` integrate them |
 | `packages/agent-orchestration/src/` | Generated package output; never edit directly |
+| `packages/chrome-bridge/` | Manifest V3 Chrome extension, Native Messaging host, and stdio MCP server for real Chrome shared tabs (see [chrome-bridge.md](chrome-bridge.md)) |
 | `packages/tmux-setup/lib/`, `bin/`, `src/tmux/` | Legacy standalone package sources |
 | `website/` | Vite + React + TypeScript site for arcwright.space |
 | `.fleet/` | Git-ignored skills installation inventory, rollout receipts, verified packages, and rollback notes |
