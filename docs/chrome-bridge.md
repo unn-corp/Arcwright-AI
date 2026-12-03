@@ -61,6 +61,7 @@ Run `chrome_status` from your agent (or inspect `/run/user/$(id -u)/arcwright-ch
 - Use the installed `chrome-bridge` skill (`.agents/skills/chrome-bridge/SKILL.md`) for day-to-day agent operation and safety rules.
 - Call `chrome_status` before opening new tabs so you reuse existing shared tabs when appropriate.
 - When the user needs to sign in, use a passkey, solve a CAPTCHA, or review checkout, let them click or type directly in Chrome (auto-pause switches the tab to `owner: "human"`). Read-only `chrome_snapshot` still works while paused; wait for **Hand Back** before issuing actions.
+- Keep browsing polite and human-paced: avoid tight scripted navigation or `chrome_evaluate` batch-click loops across dozens of pages, prefer normal `chrome_act` interactions with several seconds between page loads, work in small batches, and stop immediately if a site displays a rate-limit or access-restriction notice.
 - Cart-building and read-only research are default stopping points; never submit orders or payment without explicit user approval.
 
 ## Updating After Code Changes

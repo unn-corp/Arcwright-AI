@@ -90,7 +90,7 @@
     },
     ".agents/skills/chrome-bridge/SKILL.md": {
       "name": "chrome-bridge",
-      "entrypointBytes": 3774,
+      "entrypointBytes": 4312,
       "descriptionBytes": 206
     },
     ".agents/skills/ci-gates/SKILL.md": {
