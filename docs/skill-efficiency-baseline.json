@@ -1393,6 +1393,11 @@
       "entrypointBytes": 9095,
       "descriptionBytes": 166
     },
+    ".agents/skills/ux-sweep-loop/SKILL.md": {
+      "name": "ux-sweep-loop",
+      "entrypointBytes": 11704,
+      "descriptionBytes": 443
+    },
     ".agents/skills/visual-feedback-loop/SKILL.md": {
       "name": "visual-feedback-loop",
       "entrypointBytes": 4655,

@@ -179,6 +179,12 @@ export const skills: Skill[] = [
     category: 'quality',
   },
   {
+    name: 'UX Sweep Loop',
+    slug: 'ux-sweep-loop',
+    description: 'Parallel agents click every page, control and modal for each role and viewport, verify user stories end to end, then fix in isolated batches and re-audit until clean.',
+    category: 'quality',
+  },
+  {
     name: 'Systematic Debugging',
     slug: 'systematic-debugging',
     description: 'Structured approach to diagnosing bugs, failures, and unexpected behavior.',
