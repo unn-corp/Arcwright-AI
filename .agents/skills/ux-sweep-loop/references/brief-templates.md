@@ -23,13 +23,16 @@ Sign in only through the app's normal sign-in with these test accounts:
 written into your output>.
 
 Rules:
-- Read-only toward source. Do not restart, reseed or reconfigure the app.
+- Read-only toward source. Do not restart, reseed or reconfigure the app, and
+  do not run builds, tests or scripts in the checkout that serves it.
 - Prefix every record you create with uxs-<run>-. Never edit or delete records
   you did not create. No real payments or real outbound email.
 - Redact passwords, tokens, invite links, private asset URLs, customer data and
   minors' names from every screenshot, trace and note.
 - Confirm saved changes from a server response or a reload, not a draft value.
 - Wait for destination-specific UI before acting on a new page.
+- Scope helper scripts to their target (a cookie banner helper clicks only
+  inside the banner), so they never act on seeded records.
 
 Check, per route and role: renders with real content and loading/empty/error
 states; every control does what its label says; every modal opens, validates,
@@ -53,14 +56,17 @@ Owner decisions that apply: <decision and date, or none>.
 
 Workspace: isolated worktree on branch <batch-branch> from <integration-branch>
 at <sha>. You own only: <file globs>. Do not edit files outside them; report
-if a fix needs one.
-Ports: frontend <port>, backend <port>. Do not touch the shared preview.
+if a fix needs one. Build and test only in this worktree, never in the
+checkout that serves the shared preview.
+Ports: <ports, or port offset at least 1000 from every other batch>. Private
+TMPDIR: <worktree>/.tmp. Do not touch the shared preview.
 
 Requirements:
 - Fix the root cause; no sleeps, retries or hidden errors as fixes.
 - Add focused tests that fail before and pass after, in the project's test
   location. Load test-quality first.
-- Run the project's gates: <lint, typecheck, unit, build commands>.
+- Run the project's gates: every CI step that the change can affect,
+  <lint, typecheck, unit, build, browser and emulator suite commands>.
 - Capture before and after evidence for each finding under
   <run-dir>/fix/<batch>/, redacted, with an index.md mapping ID to evidence.
 - Commit locally with a message naming the finding IDs. Do not push.
@@ -72,7 +78,9 @@ fixed with the reason, and anything the security reviewer should look at.
 ## Security brief
 
 ```text
-Role: independent security reviewer. You did not write this code.
+Role: independent reviewer doing a defensive, read-only review of access
+controls before the owner merges. You did not write this code. Build and test
+in your own checkout: <path>.
 Scope: commits <shas> on <integration-branch>, limited to authorization,
 sessions, payments, uploads and personal data.
 Rules of the system: <permission doc paths, role table, data rules>.

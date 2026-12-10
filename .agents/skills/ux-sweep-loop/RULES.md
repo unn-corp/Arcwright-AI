@@ -17,6 +17,13 @@
 7. Re-audit with paired areas: verify every finding ID, hunt regressions first; stop on rounds, dry-stop or an owner blocker.
 8. Wrap-up: tracker sync, one drafted PR, report. No push or deploy without approval.
 
+## Run hygiene
+- Shared app runs long enough for the round; nobody builds or tests in its checkout.
+- Gates are every CI step, not just unit tests.
+- Port offsets at least 1000 apart; private TMPDIR per emulator stack.
+- Mix providers; on a failed agent, check for auto-resume, stop its leftover browser driver, cancel duplicates.
+- Use the target project's copy rules, not the coordinator repo's.
+
 ## Never
 - Bypass auth or fake roles · restart or reseed the shared app during audit · edit others' records
 - Put secrets, invite links, private URLs, customer data or minors' names in evidence

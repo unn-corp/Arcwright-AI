@@ -2,7 +2,7 @@
 name: ux-sweep-loop
 description: Coordinated multi-agent UX sweep of a running web app. Parallel auditors click every page, button, form and modal for every role and viewport, check that logical user stories finish, then the coordinator triages, fixes in isolated batches, merges, security-reviews permission changes, and re-audits until clean. Use for "full UX loop", "make sure every button works", or pre-launch journey QA. Not for a single-file UX lint pass (use ux-loop).
 argument-hint: "--target URL [--areas a,b] [--roles r1,r2] [--viewports 390,1280] [--rounds N] [--dry-stop N] [--audit-only] [--integration-branch name] [--base branch] [--tracker none|unnamed|github] [--max-agents N]"
-version: 1.0.0
+version: 1.1.0
 author: arcwright
 tags: [ux, qa, journeys, multi-agent, audit, loop, accessibility, permissions]
 ---
@@ -63,7 +63,12 @@ With no bounds, run the defaults and say so in the kickoff line. Do not stop to 
   read-only toward source, never restart or reseed it, create test records with a
   run prefix (for example `uxs-<run>-`), never delete or edit records they did not
   create, and never trigger real payments, real email to real people, or
-  production systems.
+  production systems. Helper scripts click only what they target: a cookie
+  banner helper that matches any "Decline" button will decline a seeded offer.
+- **The serving tree is read-only for everyone.** No agent builds, tests or runs
+  scripts in the checkout that serves the shared app. A test script that rebuilds
+  server code hot-reloads the running app and can crash it. Fixers, security
+  reviewers and CI repair work in their own worktree or checkout.
 - **Redact evidence.** No passwords, tokens, invite links, signed or private
   asset URLs, customer data or minors' names in findings, screenshots, traces,
   issues or reports. Use synthetic data only.
@@ -95,13 +100,18 @@ With no bounds, run the defaults and say so in the kickoff line. Do not stop to 
 1. Read project instructions, the product spec and role/permission docs. Note
    sensitive-data rules and environment limits (for example, payments disabled
    locally).
-2. Confirm the target is up and healthy. Record the source SHA it runs.
+2. Confirm the target is up and healthy. Record the source SHA it runs. If you
+   start it yourself, run it as a background task whose time limit covers the
+   whole round (host defaults can stop it after 30 minutes), and note whether a
+   restart reseeds data, because auditors lose their records when it does.
 3. List roles and confirm each test account can sign in. Record seed data the
    journeys need (a store, a product, an order) and what is missing.
 4. Pull open issues from the tracker for the affected areas so auditors can tag
    known problems instead of refiling them.
 5. Create the integration branch from the current preview state, run the
-   project's gates once, and record the baseline. A red baseline is reported, not
+   project's gates once, and record the baseline. The gates are every job and
+   step in the project's CI config (browser suites, emulator suites, audits),
+   not only unit tests, typecheck and lint. A red baseline is reported, not
    silently absorbed.
 6. Create the run directory under
    `_arcwright/_memory/skill-runs/ux-sweep-loop-<run-id>/` with `ledger.md`.
@@ -121,7 +131,8 @@ Build the map auditors work from, from source and from the running app:
 Partition into areas of similar size. Assign each area one auditor with every
 role and viewport it needs, so findings are not duplicated across agents. Mix
 providers across auditors when available; different models find different
-problems. Write the partition to the ledger.
+problems, and one provider's usage limit then cannot stop a whole round. Write
+the partition to the ledger.
 
 ## Phase 2: Parallel audit
 
@@ -148,6 +159,11 @@ Outputs land in `<run-dir>/audit/r<round>/<area>/findings.{json,md}` following t
 While auditors run, route new owner input to the agent that owns that area
 instead of starting another one.
 
+If an agent fails (for example on a usage limit), check whether the host will
+resume it before dispatching a replacement, stop any browser driver it left
+running, and cancel whichever copy you do not need so two agents never audit the
+same area.
+
 ## Phase 3: Triage
 
 Follow the [triage playbook](references/triage-playbook.md):
@@ -168,8 +184,16 @@ With `--audit-only`, stop here and go to Phase 8.
 
 Cut fix batches by file ownership, not by finding severity alone. Each batch
 gets the [fix brief](references/brief-templates.md#fix-brief): its findings, an
-isolated worktree branched from the integration branch, unique frontend and
-backend ports, required tests, gates, and an evidence directory. Respect
+isolated worktree branched from the integration branch, unique ports, required
+tests, gates, and an evidence directory. If the host cannot create a checkout in
+the target project, create the worktree yourself and pass its path.
+
+- **Ports:** when the project's launcher takes a port offset, space offsets at
+  least 1000 apart. Base ports are often 100 apart, so offsets 100 apart collide.
+- **Temp files:** give each local emulator stack its own `TMPDIR`; shared temp
+  directories let parallel stacks overwrite each other's stored files.
+- **Conventions:** carry the target project's copy and style rules into briefs,
+  not the coordinator repository's. Respect
 `--max-agents`; queue the rest. When an owner decision arrives mid-run, send it
 to the batch that owns the files.
 
@@ -179,15 +203,18 @@ Merge each batch into the integration branch as soon as it reports done:
 
 1. Review the diff for scope creep and leaked secrets or personal data.
 2. Merge. On conflict, keep both sides' intent, then remove what became unused.
-3. Rebuild shared packages, run the full gates, and restart the preview when
-   server or build-time code changed.
+3. Rebuild shared packages, run the full gates (every CI step), and restart the
+   preview when server or build-time code changed. A batch's green unit tests do
+   not show that another suite it never ran still passes.
 4. Update the ledger and tell the user what is now live in the preview.
 
 ## Phase 6: Security review
 
 Collect every merged change touching authorization, sessions, payments, uploads
 or personal data. Send them to an independent reviewer with the
-[security brief](references/brief-templates.md#security-brief). Confirmed gaps
+[security brief](references/brief-templates.md#security-brief), in its own
+checkout. Word the brief as a defensive review of access controls, and name a
+second provider in case the first declines security work. Confirmed gaps
 become a hardening batch through Phases 4 and 5. Server-side enforcement is
 required; hiding a button is not a permission fix.
 
@@ -203,7 +230,8 @@ Start the next round with fewer, larger areas (pair the original areas) and the
 
 New fix-class findings go back through Phases 3 to 6. Stop at the first of
 `--rounds` reached, `--dry-stop` consecutive rounds with no new fix-class
-finding, or a blocker that needs the owner.
+finding, or a blocker that needs the owner. Fixes made after the last round are
+covered by tests only; list them in the report as not re-audited.
 
 ## Phase 8: Wrap-up
 
