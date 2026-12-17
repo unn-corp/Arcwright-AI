@@ -1,0 +1,36 @@
+{
+  "name": "@arcwright-ai/chrome-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Arcwright Chrome Shared Browser: Manifest V3 extension + local Native Messaging MCP server mirroring T3 preview browser ergonomics in real Chrome.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "arcwright-chrome-mcp": "bin/arcwright-chrome-mcp.js",
+    "arcwright-chrome-host": "bin/arcwright-chrome-host.js",
+    "arcwright-chrome-install": "bin/arcwright-chrome-install.js"
+  },
+  "scripts": {
+    "build": "pnpm run build:node && pnpm run build:extension",
+    "build:node": "tsc -p tsconfig.json",
+    "build:extension": "node extension/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p extension/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "install:chrome": "pnpm run build && node bin/arcwright-chrome-install.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.9",
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.12"
+  }
+}

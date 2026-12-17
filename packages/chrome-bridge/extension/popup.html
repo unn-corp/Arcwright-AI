@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arcwright Chrome Bridge</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1 class="title">Arcwright Shared Browser</h1>
+        <span id="conn-badge" class="badge disconnected">Disconnected</span>
+      </header>
+
+      <section class="card" id="current-tab-card">
+        <div class="section-row">
+          <strong class="section-title">Current Tab</strong>
+          <span id="current-tab-state" class="pill muted">Not Shared</span>
+        </div>
+        <div id="current-tab-title" class="tab-title">Loading...</div>
+        <div id="current-tab-url" class="tab-url"></div>
+        <div class="actions" id="current-tab-actions"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-row">
+          <strong class="section-title">Shared Tabs</strong>
+          <span id="shared-count" class="count">0</span>
+        </div>
+        <ul id="shared-list" class="shared-list"></ul>
+        <p id="empty-state" class="empty">
+          No tabs shared yet. Click Share Current Tab or drag any tab into the "T3 Shared" group.
+        </p>
+      </section>
+
+      <section class="card">
+        <strong class="section-title">Settings</strong>
+        <label class="field">
+          <span>Profile Label</span>
+          <div class="input-row">
+            <input id="profile-label" type="text" maxlength="40" placeholder="Personal" />
+            <button id="save-label" class="btn secondary" type="button">Save</button>
+          </div>
+        </label>
+        <label class="checkbox-row">
+          <input id="auto-pause" type="checkbox" checked />
+          <span>Auto-pause agent when I click or type</span>
+        </label>
+      </section>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
